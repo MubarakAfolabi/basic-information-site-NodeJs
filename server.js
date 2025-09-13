@@ -21,10 +21,16 @@ const server = http.createServer((req, res) => {
       path += "contact-me.html";
       res.statusCode = 200;
       break;
+
+    default:
+      path += "404.html";
+      res.statusCode = 404;
+      break;
   }
 
   fs.readFile(path, (err, data) => {
     if (err) {
+      console.log(err);
       res.end();
     } else {
       res.write(data);
